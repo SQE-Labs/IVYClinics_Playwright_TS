@@ -51,7 +51,6 @@ test.describe("Dashboard page", () => {
             });
         }
 
-
     });
 
 });

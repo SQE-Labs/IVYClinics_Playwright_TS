@@ -19,8 +19,24 @@ export class BenefitLotsPage extends BasePage {
     readonly newLotButton: Locator;
     readonly createdMessage: Locator;
     readonly expiryDateErrorMessage: Locator;
-    readonly backToLotsButton : Locator;
-    readonly benifitLotList :Locator;
+    readonly backToLotsButton: Locator;
+    readonly benifitLotList: Locator;
+    readonly addCap: Locator;
+    readonly addUpdateCapButton: Locator;
+    readonly capPercentage: Locator;
+    readonly saveCapButton: Locator;
+    readonly generateCodesButton: Locator;
+    readonly generateButton: Locator;
+    readonly couponCodeCell: Locator;
+    readonly closeModalButton: Locator;
+    readonly couponCodesHeading: Locator;
+    readonly couponCodeRows: Locator;
+    readonly couponCountInput: Locator;
+    readonly invalidCountMessage: Locator;
+    readonly manualImportButton: Locator;
+    readonly importButton: Locator;
+  readonly noCodesMessage: Locator;
+
 
     constructor(page: Page) {
         super(page);
@@ -49,6 +65,42 @@ export class BenefitLotsPage extends BasePage {
         this.expiryDateErrorMessage = this.page.getByText('Expiry date must be in the future', { exact: true })
         this.backToLotsButton = this.page.getByRole('button', { name: 'Back to Lots' })
         this.benifitLotList = this.page.locator("tbody tr").first().getByRole("button", { name: "Open" })
+        this.addCap = this.page.getByText('Add / Update Cap', { exact: true })
+        this.addUpdateCapButton = page.getByRole('button', { name: 'Add / Update Cap' });
+        this.capPercentage = page.getByRole('spinbutton', {
+            name: 'Cap % (of line subtotal,'
+        });
+        this.saveCapButton = page.getByRole('button', { name: 'Save Cap' });
+        this.generateCodesButton = page.getByRole('button', { name: 'Generate Codes' });
+        this.generateButton = page.getByRole('button', {
+            name: 'Generate',
+            exact: true
+        });
+        this.couponCodeCell = page.getByRole('cell', {
+            name: '2DXDGWM49654',
+            exact: true
+        });
+        this.closeModalButton = page.getByRole('button', { name: 'Close modal' });
+        this.couponCodesHeading = page.getByRole('heading', {
+            name: /Coupon Codes/
+        });
+
+        this.couponCodeRows = page.locator('tbody tr');
+        this.couponCountInput = page.getByRole('spinbutton');
+
+        this.invalidCountMessage = page.getByText(
+            /Enter a positive number of codes/i
+        );
+
+          this.createdMessage = page.getByText('Benefit lot created successfully');
+        this.manualImportButton = page.getByRole('button', {
+            name: 'Manual Import'
+        });
+        this.importButton = page.getByRole('button', {
+            name: 'Import',
+            exact: true
+        });
+        this.noCodesMessage = page.getByText("No codes", { exact: true });
     }
 
     async selectProgram(program: string) {
@@ -98,10 +150,80 @@ export class BenefitLotsPage extends BasePage {
     async clicknewLotButton() {
         await this.click(this.newLotButton)
     }
-    async clickbackToLotsButton(){
+    async clickbackToLotsButton() {
         await this.click(this.backToLotsButton)
     }
-    async clickbenifitLotList(){
+    async clickbenifitLotList() {
         await this.click(this.benifitLotList)
     }
+    async clickAddCap() {
+        await this.click(this.addCap)
+    }
+    async configureCapPercentage(percentage: string) {
+        await this.addUpdateCapButton.click();
+        await this.capPercentage.fill(percentage);
+        await this.saveCapButton.click();
+    }
+
+    async generateCouponCode() {
+        await this.generateCodesButton.click();
+        await this.generateButton.click();
+    }
+
+    async verifyCouponCode() {
+        await this.couponCodeCell.waitFor({ state: 'visible' });
+        return await this.couponCodeCell.innerText();
+    }
+    async closeGenerateCouponPopup() {
+        await this.closeModalButton.click();
+    }
+    async getGeneratedCouponCount() {
+        const headingText = await this.page
+            .getByRole('heading', { name: /Coupon Codes/ })
+            .innerText();
+
+        return Number(headingText.match(/\((\d+)\)/)?.[1]);
+    }
+    async enterCouponCount(count: string) {
+        await this.couponCountInput.fill(count);
+    }
+
+    async clickGenerateButton() {
+        await this.generateButton.click();
+    }
+     async clickAddUpdateCapButton() {
+        await this.page.getByRole('button', { name: 'Add / Update Cap' }).click();
+    }
+
+    async enterCapPercentage(value: string) {
+        await this.page.getByRole('spinbutton', {
+            name: /Cap %/
+        }).fill(value);
+    }
+
+    async clickSaveCapButton() {
+        await this.page.getByRole('button', { name: 'Save Cap' }).click();
+    }
+
+    async clickManualImportButton() {
+        await this.manualImportButton.click();
+    }
+
+    async enterCouponCodes(codes: string[]) {
+        await this.page.getByRole('textbox', { name: 'Codes' })
+            .fill(codes.join('\n'));
+    }
+
+    async clickImportButton() {
+        await this.importButton.click();
+    }
+
+    async getCouponCodesHeading() {
+        return this.couponCodesHeading;
+    }
+
+    async getManualImportButton() {
+        return this.manualImportButton;
+    }
+    
 }

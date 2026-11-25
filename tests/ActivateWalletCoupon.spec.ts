@@ -1,0 +1,94 @@
+
+import { test, expect } from "../fixtures/testfixtures";
+import { ActivateWalletCouponPage } from "../pages/ActivateWalletCouponPage";
+import testData from "../test-data/test-data.json";
+
+test.describe("Activate Wallet Coupon", () => {
+    test.beforeEach(async ({ page }) => {
+        await page.goto("/Activate Wallet Coupon");
+    });
+
+    test("@receptionist, Verify that user is able to activate an unactivated wallet coupon for a particular patient", async ({ page, createpatient }) => {
+        const activateCouponPage = new ActivateWalletCouponPage(page);
+        let couponCode = "";
+        await test.step("Navigate to Benefit Lots and find an unactivated coupon", async () => {
+            await activateCouponPage.clickbenifitLot();
+            await activateCouponPage.clickFirstBenefitLot();
+            const couponTable = page.locator("table").filter({
+                hasText: "ACTIVATED FOR"
+            });
+            const couponRows = couponTable.locator("tbody tr");
+            await expect(couponRows.first()).toBeVisible();
+            for (let i = 0; i < await couponRows.count(); i++) {
+                const row = couponRows.nth(i);
+                const cells = row.locator("td");
+                const couponCodeText = (await cells.nth(0).innerText()).trim();
+                const status = (await cells.nth(1).innerText()).trim().toUpperCase();
+                const activatedFor = (await cells.nth(4).innerText()).trim();
+                const notActivated =
+                    activatedFor === "" || /^[—–-]+$/.test(activatedFor);
+                if (status === "GENERATED" && notActivated) {
+                    couponCode = couponCodeText;
+                    break;
+                }
+            }
+            expect(couponCode, "No unactivated coupon code found").not.toBe("");
+        });
+        await test.step("Navigate to Activate Wallet Coupon and look up coupon", async () => {
+            //  await page.goto("/Activate Wallet Coupon");
+            await activateCouponPage.clickActiveWalletCoupon()
+            await activateCouponPage.enterCouponCode(couponCode);
+            await activateCouponPage.clickLookUpButton();
+            await expect(page.getByText("Coupon is eligible for activation."))
+                .toBeVisible();
+
+        });
+        await test.step("Search and select primary patient", async () => {
+            await activateCouponPage.searchPatient(createpatient.firstName);
+            await activateCouponPage.selectPatient(createpatient.firstName);
+            await expect(activateCouponPage.activationPhoneSection).toBeVisible();
+        });
+        await test.step("Activate wallet coupon for patient", async () => {
+            await activateCouponPage.enterNotes(testData.activateWalletCoupon.notes);
+            await expect(activateCouponPage.activateWalletButton).toBeEnabled();
+            await activateCouponPage.clickActivateWalletButton();
+            await expect(activateCouponPage.successMessage).toBeVisible();
+            await expect(page.getByRole("heading", {
+                name: "Wallet activated"
+            })).toBeVisible();
+            await expect.soft(page.getByRole("heading", {
+                name: "Activation successful"
+            })).toBeVisible();
+            await expect.soft(
+                page.getByText("Coupon code", { exact: true }).locator("..")
+            ).toContainText(couponCode)
+            await expect.soft(
+                page.getByText("Program", { exact: true }).locator("..")
+            ).toContainText("1133");
+            await expect.soft(
+                page.getByText("Holder", { exact: true }).locator("..")
+            ).toContainText(createpatient.firstName);
+            await expect.soft(
+                page.getByText("Phone", { exact: true }).locator("..")
+            ).toContainText(createpatient.phoneNumber);
+            await expect.soft(
+                page.getByText("Activated at", { exact: true }).locator("..")
+            ).toContainText(/\d{2}\/\d{2}\/\d{4}/);
+            await expect.soft(
+                page.getByText("Notes", { exact: true }).locator("..")
+            ).toContainText(testData.activateWalletCoupon.notes);
+
+        });
+    });
+    //Negative
+    test("@receptionist, Verify that an already activated wallet coupon cannot be assigned to any patient again.", async ({ page, createpatient }) => {
+        const activateCouponPage = new ActivateWalletCouponPage(page)
+        await test.step("Navigate to Activate Wallet Coupon and look up coupon", async () => {
+            await activateCouponPage.clickActiveWalletCoupon()
+            await activateCouponPage.enterCouponCode(testData.activateWalletCoupon.alreadyUsedCoupon);
+            await activateCouponPage.clickLookUpButton();
+            await expect(activateCouponPage.alreadyActivatedMessage)
+                .toContainText('already activated');
+        });
+    });
+}); 

@@ -51,4 +51,15 @@ export class utils {
         const randomName = Math.floor(1000 + Math.random() * 9000);
         return `Benefit Program ${randomName}`;
     }
+
+    static generateRandomCouponCodes(count: number): string[] {
+    const codes = new Set<string>();
+
+    while (codes.size < count) {
+        const randomNumber = Math.floor(1000000 + Math.random() * 9000000);
+        codes.add(`CA${randomNumber}`);
+    }
+
+    return [...codes];
+}
 }

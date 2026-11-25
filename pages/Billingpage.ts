@@ -52,6 +52,7 @@ export class BillingPage extends BasePage {
     readonly dueAmount: Locator;
     readonly reciveButton: Locator;
     readonly openBillButton :Locator;
+    
 
 
     constructor(page: Page) {
@@ -108,7 +109,10 @@ export class BillingPage extends BasePage {
         this.rateCard = this.page.locator("#rate-card");
         this.billDiscount = this.page.locator("#bill-discount");
         this.discountReason = this.page.locator("#discount-reason");
-        this.businessName = this.page.getByText("Employee name / ID*");
+        //this.addCap = this.page.getByRole('button', { name: 'Add Excluded Services' })this.businessName = this.page.getByText("Employee name / ID*");
+        
+        
+
         this.applyButton = this.page.getByRole("button", {
             name: "Apply",
             exact: true
@@ -347,4 +351,5 @@ export class BillingPage extends BasePage {
     async clickOpenBillButton(){
         await this.click(this.openBillButton)
     }
+   
 }

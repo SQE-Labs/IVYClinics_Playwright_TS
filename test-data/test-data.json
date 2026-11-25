@@ -155,7 +155,19 @@
     "expiryDate2": "2020-09-30",
     "discountTaxMode": "Before Tax (default)",
     "codeGenerationMode": "System Auto-Generated",
-    "notes": "Automation test"
+    "notes": "Automation test",
+     "codeGenerationMode2": "MANUAL_IMPORT",
+      "couponCodeCount": 2,
+    "capPercentage": "50",
+    "manualCouponCodes": [
+      "BA2600001",
+      "BA6300078"
+    ]
+  },
+  "activateWalletCoupon": {
+    "notes": "Automated wallet coupon activation",
+    "alreadyUsedCoupon": "22BM7DH45CN3"
   }
+  
 
 }
