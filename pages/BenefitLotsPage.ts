@@ -36,6 +36,7 @@ export class BenefitLotsPage extends BasePage {
     readonly manualImportButton: Locator;
     readonly importButton: Locator;
   readonly noCodesMessage: Locator;
+  readonly createdMessagePopup : Locator;
 
 
     constructor(page: Page) {
@@ -61,8 +62,8 @@ export class BenefitLotsPage extends BasePage {
         this.cancelButton = this.page.getByRole('button', { name: 'Create Draft Lot' })
         this.benifitLotTab = this.page.locator('span').filter({ hasText: 'Benefit Lots' })
         this.newLotButton = this.page.getByRole('button', { name: 'New Lot' })
-        this.createdMessage = this.page.getByText(/Lot .* created/);
-        this.expiryDateErrorMessage = this.page.getByText('Expiry date must be in the future', { exact: true })
+        this.createdMessagePopup = this.page.getByText('Created')
+        this.expiryDateErrorMessage = this.page.getByRole('alert')
         this.backToLotsButton = this.page.getByRole('button', { name: 'Back to Lots' })
         this.benifitLotList = this.page.locator("tbody tr").first().getByRole("button", { name: "Open" })
         this.addCap = this.page.getByText('Add / Update Cap', { exact: true })
@@ -92,7 +93,7 @@ export class BenefitLotsPage extends BasePage {
             /Enter a positive number of codes/i
         );
 
-          this.createdMessage = page.getByText('Benefit lot created successfully');
+          this.createdMessage = this.page.getByText('Created')
         this.manualImportButton = page.getByRole('button', {
             name: 'Manual Import'
         });

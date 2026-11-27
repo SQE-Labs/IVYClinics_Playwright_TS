@@ -70,6 +70,10 @@ export class AppointmentsPage extends BasePage {
     readonly backToVisitButton: Locator;
     readonly createBillHeading: Locator;
     readonly billingPopupButton: Locator;
+    readonly purposeDropdown: Locator;
+    readonly callerPatient : Locator;
+    readonly purposeErrorMessage : Locator;
+    readonly callerErrorMessage :Locator
 
 
     constructor(page: Page) {
@@ -140,6 +144,10 @@ export class AppointmentsPage extends BasePage {
         this.backToVisitButton = this.page.getByRole('button', { name: 'Back to Visit' });
         this.billingPopupButton = this.page.getByRole('button', { name: 'Billing' });
         this.createBillHeading = this.page.getByRole('heading', { name: 'Create Bill' })
+        this.purposeDropdown = this.page.getByLabel('Purpose')
+        this.callerPatient = this.page.getByText('What should the caller tell the patient?')
+        this.purposeErrorMessage = this.page.getByText('Choose why the patient should return')
+        this.callerErrorMessage = this.page.getByText('Add what the caller should tell the patient', { exact: true })
 
     }
 
@@ -402,6 +410,13 @@ export class AppointmentsPage extends BasePage {
                 "Expected Start Visit not to be visible for Receptionist."
             ).not.toBeVisible();
         }
+    }
+
+    async selectpurposeDropdown(Review:string){
+        await this.purposeDropdown.selectOption(Review)
+    }
+    async clickCallerPatient(callerPatient:string){
+        await this.fill(this.callerPatient,callerPatient)
     }
 
 }

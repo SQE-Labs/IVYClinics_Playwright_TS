@@ -110,7 +110,9 @@
       "diagnosis": "Test3",
       "recommendedTreatmentNotes": "Test4",
       "FollowUpDate": "14122030",
-      "FollowUpNote": "test"
+      "FollowUpNote": "test",
+      "Purpose": "Review",
+      "callerPatient": "for Recheckup"
     },
     "Prescription": {
       "searchMedicine": "para",

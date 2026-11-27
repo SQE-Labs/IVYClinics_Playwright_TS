@@ -16,7 +16,6 @@ test.describe("Benefit Lots Page", () => {
             await benefitLotsPage.clicknewLotButton();
         })
         await benefitLotsPage.selectProgram(testData.benefitLot.program);
-        // await benefitLotsPage.selectProgram(testData.benefitLot.program);
         const lotCode = utils.generateProgramCode()
         await benefitLotsPage.enterLotCode(lotCode);
         await benefitLotsPage.enterLotName(testData.benefitLot.lotName);
@@ -47,7 +46,6 @@ test.describe("Benefit Lots Page", () => {
         await benefitLotsPage.clickCreateButton();
         await benefitLotsPage.clickbackToLotsButton()
         await benefitLotsPage.clicknewLotButton();
-        // await benefitLotsPage.clickbenifitLotList()
         await benefitLotsPage.selectProgram(testData.benefitLot.program);
         await benefitLotsPage.enterLotCode(lotCode);
         await benefitLotsPage.enterLotName(testData.benefitLot.lotName);
@@ -68,7 +66,6 @@ test.describe("Benefit Lots Page", () => {
             await benefitLotsPage.clicknewLotButton();
         })
         await benefitLotsPage.selectProgram(testData.benefitLot.program);
-        // await benefitLotsPage.selectProgram(testData.benefitLot.program);
         const lotCode = utils.generateProgramCode()
         await benefitLotsPage.enterLotCode(lotCode);
         await benefitLotsPage.enterLotName(testData.benefitLot.lotName);
@@ -100,18 +97,12 @@ test.describe("Benefit Lots Page", () => {
         await benefitLotsPage.selectDiscountTaxMode(testData.benefitLot.discountTaxMode);
         await benefitLotsPage.selectCodeGenerationMode(testData.benefitLot.codeGenerationMode);
         await benefitLotsPage.enterNotes(testData.benefitLot.notes);
-
         await benefitLotsPage.clickCreateButton();
-
         await expect(benefitLotsPage.createdMessage).toBeVisible();
-
         await benefitLotsPage.configureCapPercentage("50");
-
         await benefitLotsPage.generateCouponCode();
         await benefitLotsPage.closeGenerateCouponPopup();
-
         await expect(benefitLotsPage.couponCodesHeading).toContainText('100');
-
 
     });
 

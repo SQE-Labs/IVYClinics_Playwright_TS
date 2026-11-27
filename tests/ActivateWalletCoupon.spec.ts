@@ -2,6 +2,7 @@
 import { test, expect } from "../fixtures/testfixtures";
 import { ActivateWalletCouponPage } from "../pages/ActivateWalletCouponPage";
 import testData from "../test-data/test-data.json";
+import { utils } from "../utils/Utility";
 
 test.describe("Activate Wallet Coupon", () => {
     test.beforeEach(async ({ page }) => {
@@ -9,7 +10,26 @@ test.describe("Activate Wallet Coupon", () => {
     });
 
     test("@receptionist, Verify that user is able to activate an unactivated wallet coupon for a particular patient", async ({ page, createpatient }) => {
-        const activateCouponPage = new ActivateWalletCouponPage(page);
+         const activateCouponPage = new ActivateWalletCouponPage(page);
+        await activateCouponPage.clickbenifitLotTab();
+        await activateCouponPage.clicknewLotButton();
+
+        await activateCouponPage.selectProgram(testData.benefitLot.program);
+
+        const lotCode = utils.generateProgramCode();
+
+        await activateCouponPage.enterLotCode(lotCode);
+        await activateCouponPage.enterLotName(testData.benefitLot.lotName);
+        await activateCouponPage.enterWalletValue(testData.benefitLot.walletValue);
+        await activateCouponPage.enterExpiryDate(testData.benefitLot.expiryDate);
+        await activateCouponPage.selectDiscountTaxMode(testData.benefitLot.discountTaxMode);
+        await activateCouponPage.selectCodeGenerationMode(testData.benefitLot.codeGenerationMode);
+        await activateCouponPage.enterNotes(testData.benefitLot.notes);
+        await activateCouponPage.clickCreateButton();
+        await activateCouponPage.configureCapPercentage("50");
+        await activateCouponPage.generateCouponCode();
+        await activateCouponPage.closeGenerateCouponPopup();
+        await expect(activateCouponPage.couponCodesHeading).toContainText('100');
         let couponCode = "";
         await test.step("Navigate to Benefit Lots and find an unactivated coupon", async () => {
             await activateCouponPage.clickbenifitLot();
@@ -91,4 +111,5 @@ test.describe("Activate Wallet Coupon", () => {
                 .toContainText('already activated');
         });
     });
-}); 
+
+});

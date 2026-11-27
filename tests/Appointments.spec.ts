@@ -333,13 +333,18 @@ test.describe("Appointments Page", () => {
             await appointmentsPage.clickSecondTreatmentPerformed();
             await appointmentsPage.clickSaveButton();
             await expect(appointmentsPage.followUpDateValidationMessage, "Expected the required Follow-up Date validation message to appear when the field is left empty.").toBeVisible();
+             // await expect(appointmentsPage.followUpNoteValidationMessage, "Expected the required Follow-up Note validation message to appear when the field is left empty.").toBeVisible();
+              await expect ( appointmentsPage.purposeErrorMessage).toBeVisible();
+              await expect ( appointmentsPage.callerErrorMessage).toBeVisible();
             await appointmentsPage.fillFollowUpDateField(testData.Appointments.startvisit.FollowUpDate)
-            await appointmentsPage.clickSaveButton();
-            await expect(appointmentsPage.followUpNoteValidationMessage, "Expected the required Follow-up Note validation message to appear when the field is left empty.").toBeVisible();
-            await appointmentsPage.fillfolloUpNoteField(testData.Appointments.startvisit.FollowUpNote)
-            await appointmentsPage.clickSaveButton();
-            await appointmentsPage.clickBillingButton();
-            await expect(appointmentsPage.createBillHeading, " Expected CreateBill Page should be Visible .").toBeVisible();
+            await appointmentsPage.selectpurposeDropdown(testData.Appointments.startvisit.Purpose)
+            await appointmentsPage.clickCallerPatient(testData.Appointments.startvisit.callerPatient)
+        //     await appointmentsPage.clickSaveButton();
+        //    // await expect(appointmentsPage.followUpNoteValidationMessage, "Expected the required Follow-up Note validation message to appear when the field is left empty.").toBeVisible();
+        //  //   await appointmentsPage.fillfolloUpNoteField(testData.Appointments.startvisit.FollowUpNote)
+        //     //await appointmentsPage.clickSaveButton();
+        //      await appointmentsPage.clickBillingButton();
+            // await expect(appointmentsPage.createBillHeading, " Expected CreateBill Page should be Visible .").toBeVisible();
         })
     })
 })

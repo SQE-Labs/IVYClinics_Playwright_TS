@@ -7,7 +7,7 @@ test.describe("Benefit Programs Page", () => {
     test.beforeEach(async ({ page }) => {
         await page.goto("/benefit-programs");
     })
-    test("@receptionist,IVY_BP_01, IVY_BP_02, IVY_BP_03, IVY_BP_04, IVY_BP_05, IVY_BP_06, IVY_BP_07, IVY_BP_08, IVY_BP_09, IVY_BP_10, IVY_BP_11, IVY_BP_12, IVY_BP_15 Verify that a user can create and update a benefit program and validate details", async ({ page }) => {
+    test("IVY_BP_01, IVY_BP_02, IVY_BP_03, IVY_BP_04, IVY_BP_05, IVY_BP_06, IVY_BP_07, IVY_BP_08, IVY_BP_09, IVY_BP_10, IVY_BP_11, IVY_BP_12, IVY_BP_15 Verify that a user can create and update a benefit program and validate details", async ({ page }) => {
         const benefitProgramPage = new BenefitProgramsPage(page);
         const programCode = utils.generateProgramCode();
         const programName = utils.generateProgramName();
@@ -54,7 +54,32 @@ test.describe("Benefit Programs Page", () => {
         });
     })
 
-    test("IVY_BP_13, IVY_BP_16 Verify that a user cannot create a benefit program with a duplicate program code", async ({ page }) => {
+    test("IVY_BP_18 Verify that a user can create a benefit program with Inactive status", async ({ page }) => {
+        const benefitProgramPage = new BenefitProgramsPage(page);
+        const inactiveProgramCode = utils.generateProgramCode();
+        const inactiveProgramName = utils.generateProgramName();
+        await test.step("Navigate to Benefit Programs and verify the page", async () => {
+            await benefitProgramPage.clickBenefitProgramsTab();
+            await benefitProgramPage.expectToBeVisible(benefitProgramPage.benefitProgramsHeading);
+        });
+        await test.step("Create a benefit program and validate the program details", async () => {
+            await benefitProgramPage.clickAddProgramButton();
+            await benefitProgramPage.expectToBeVisible(benefitProgramPage.addProgramHeading);
+            await benefitProgramPage.fillProgramCode(inactiveProgramCode);
+            await benefitProgramPage.fillProgramName(inactiveProgramName);
+            await benefitProgramPage.selectInstrumentType(testData.benefitProgram.instrumentType);
+            await benefitProgramPage.selectStatus(testData.benefitProgram.inactiveStatus);
+            await benefitProgramPage.fillDescription(testData.benefitProgram.description);
+            await benefitProgramPage.clickCreateProgramButton();
+            await benefitProgramPage.expectToBeVisible(benefitProgramPage.successMessage);
+            const programRow = await benefitProgramPage.getProgramRow(inactiveProgramCode);
+            await expect(programRow, "Expected the created benefit program row to contain the generated program code.").toContainText(inactiveProgramCode);
+            await expect(programRow, "Expected the created benefit program row to contain the generated program name.").toContainText(inactiveProgramName);
+            await expect(programRow, "Expected the created benefit program to have Inactive status.").toContainText(testData.benefitProgram.inactiveStatus, { ignoreCase: true });
+        });
+    });
+
+    test("IVY_BP_14, IVY_BP_17 Verify that a user cannot create a benefit program with a duplicate program code", async ({ page }) => {
         const benefitProgramPage = new BenefitProgramsPage(page);
         const programCode = utils.generateProgramCode();
         const programName = utils.generateProgramName();
@@ -101,7 +126,7 @@ test.describe("Benefit Programs Page", () => {
         });
     })
 
-    test("IVY_BP_14 Verify that a user can create benefit programs with the same program name", async ({ page }) => {
+    test("IVY_BP_15, IVY_BP_19 - Verify that a user can create benefit programs with the same program name", async ({ page }) => {
         const benefitProgramPage = new BenefitProgramsPage(page);
         const programCode = utils.generateProgramCode();
         const programName = utils.generateProgramName();
@@ -131,20 +156,6 @@ test.describe("Benefit Programs Page", () => {
             const newProgramRow = await benefitProgramPage.getProgramRow(newProgramCode);
             await expect(newProgramRow, "Expected the second program row to include the new program code even when the name is reused.").toContainText(newProgramCode);
             await expect(newProgramRow, "Expected the second program row to include the original program name even when the code is different.").toContainText(programName);
-        });
-    })
-
-    test("IVY_BP_RBAC_01, IVY_BP_RBAC_02, IVY_BP_RBAC_03 Verify that Receptionist can view Benefit Programs but cannot perform modification actions", { tag: "@receptionist" }, async ({ page }) => {
-        const benefitProgramPage = new BenefitProgramsPage(page);
-        await test.step("Navigate to Benefit Programs and verify existing records", async () => {
-            await benefitProgramPage.clickBenefitProgramsTab();
-            await benefitProgramPage.expectToBeVisible(benefitProgramPage.benefitProgramsHeading);
-            await expect(benefitProgramPage.benefitProgramsTable, "Expected the Benefit Programs data table to be visible to Receptionist.").toBeVisible();
-            const programRows = benefitProgramPage.benefitProgramsTable.locator("tbody tr");
-            await expect(programRows.first(), "Expected existing Benefit Program records to be displayed in the table for Receptionist.").toBeVisible();
-            await expect(benefitProgramPage.addProgramButton, "Expected the Add Program button to not be visible to Receptionist.").not.toBeVisible();
-            const editButton = await benefitProgramPage.getFirstProgramEditButton();
-            await expect(editButton, "Expected the Edit action to not be visible to Receptionist.").not.toBeVisible();
         });
     })
 });

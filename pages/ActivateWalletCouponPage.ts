@@ -23,6 +23,24 @@ export class ActivateWalletCouponPage extends BasePage {
     readonly ActiveWalletCoupon: Locator
     readonly firstBenefitLotRow: Locator
     readonly alreadyActivatedMessage: Locator
+    readonly newLotButton: Locator;
+    readonly programDropdown: Locator;
+    readonly lotCodeInput: Locator;
+    readonly lotNameInput: Locator;
+    readonly walletValueInput: Locator;
+    readonly expiryDateInput: Locator;
+    readonly discountTaxModeDropdown: Locator;
+    readonly codeGenerationModeDropdown: Locator;
+    readonly notesInputField: Locator;
+    readonly createButton: Locator;
+    readonly createdMessage: Locator;
+    readonly addUpdateCapButton: Locator;
+    readonly capPercentage: Locator;
+    readonly saveCapButton: Locator;
+    readonly generateCodesButton: Locator;
+    readonly generateButton: Locator;
+    readonly closeModalButton: Locator;
+    readonly couponCodesHeading: Locator;
 
 
 
@@ -69,6 +87,50 @@ export class ActivateWalletCouponPage extends BasePage {
         this.ActiveWalletCoupon = page.locator('span:has-text("Activate Wallet Coupon")')
         this.firstBenefitLotRow = this.page.locator('//tbody/tr').first();
         this.alreadyActivatedMessage = this.page.locator('p._dangerInline_j66pa_99');
+        this.benifitLotTab = page.locator('span').filter({ hasText: 'Benefit Lots' });
+
+        this.newLotButton = page.getByRole('button', { name: 'New Lot' });
+
+        this.programDropdown = page.getByLabel('Program');
+
+        this.lotCodeInput = page.getByPlaceholder('e.g., LOT-A-2026');
+
+        this.lotNameInput = page.getByRole('textbox', { name: 'Lot Name*' });
+
+        this.walletValueInput = page.getByLabel('Wallet Value (Rs)');
+
+        this.expiryDateInput = page.getByLabel('Expiry Date');
+
+        this.discountTaxModeDropdown = page.getByLabel('Discount Tax Mode');
+
+        this.codeGenerationModeDropdown = page.getByLabel('Code Generation Mode');
+
+        this.notesInputField = page.getByLabel('Notes (optional)');
+
+        this.createButton = page.getByRole('button', { name: 'Create Draft Lot' });
+
+        this.createdMessage = page.getByText('Benefit lot created successfully');
+
+        this.addUpdateCapButton = page.getByRole('button', { name: 'Add / Update Cap' });
+
+        this.capPercentage = page.getByRole('spinbutton', {
+            name: 'Cap % (of line subtotal,'
+        });
+
+        this.saveCapButton = page.getByRole('button', { name: 'Save Cap' });
+
+        this.generateCodesButton = page.getByRole('button', { name: 'Generate Codes' });
+
+        this.generateButton = page.getByRole('button', {
+            name: 'Generate',
+            exact: true
+        });
+
+        this.closeModalButton = page.getByRole('button', { name: 'Close modal' });
+
+        this.couponCodesHeading = page.getByRole('heading', {
+            name: /Coupon Codes/
+        });
 
     }
 
@@ -103,6 +165,64 @@ export class ActivateWalletCouponPage extends BasePage {
     }
     async clickFirstBenefitLot() {
         await this.firstBenefitLotRow.getByRole('button', { name: 'Open' }).click();
+    }
+    async clickbenifitLotTab() {
+        await this.click(this.benifitLotTab);
+    }
+
+    async clicknewLotButton() {
+        await this.click(this.newLotButton);
+    }
+
+    async selectProgram(program: string) {
+        await this.programDropdown.selectOption(program);
+    }
+
+    async enterLotCode(lotCode: string) {
+        await this.fill(this.lotCodeInput, lotCode);
+    }
+
+    async enterLotName(lotName: string) {
+        await this.fill(this.lotNameInput, lotName);
+    }
+
+    async enterWalletValue(value: string) {
+        await this.fill(this.walletValueInput, value);
+    }
+
+    async enterExpiryDate(date: string) {
+        await this.fill(this.expiryDateInput, date);
+    }
+
+    async selectDiscountTaxMode(mode: string) {
+        await this.discountTaxModeDropdown.selectOption(mode);
+    }
+
+    async selectCodeGenerationMode(mode: string) {
+        await this.codeGenerationModeDropdown.selectOption(mode);
+    }
+
+    async enterNotes1(notes: string) {
+        await this.fill(this.notesInput, notes);
+    }
+
+    async clickCreateButton() {
+        await this.click(this.createButton);
+    }
+
+    async configureCapPercentage(percentage: string) {
+        await this.addUpdateCapButton.click();
+        await this.capPercentage.fill(percentage);
+        await this.saveCapButton.click();
+    }
+
+    async generateCouponCode() {
+        await this.generateCodesButton.click();
+        await this.generateButton.click();
+    }
+
+    async closeGenerateCouponPopup() {
+        await this.closeModalButton.click();
     }
 
 }
