@@ -71,9 +71,9 @@ export class AppointmentsPage extends BasePage {
     readonly createBillHeading: Locator;
     readonly billingPopupButton: Locator;
     readonly purposeDropdown: Locator;
-    readonly callerPatient : Locator;
-    readonly purposeErrorMessage : Locator;
-    readonly callerErrorMessage :Locator
+    readonly callerPatient: Locator;
+    readonly purposeErrorMessage: Locator;
+    readonly callerErrorMessage: Locator
 
 
     constructor(page: Page) {
@@ -92,9 +92,9 @@ export class AppointmentsPage extends BasePage {
         this.startTimeDropdown = page.getByLabel('Start Time');
         this.createAppointmentButton = page.getByRole('button', { name: 'Book Appointment' })
         this.appointmentBookedMessage = this.page.locator('p').filter({ hasText: 'Appointment Booked' });
-        this.appointmentCardByPatient = (patientName: string) => this.page.locator('div[class*="_appointmentCard_"]').filter({ has: this.page.locator('div[class*="_apptPatient_"]', { hasText: patientName }) });
-        this.listView = page.getByRole('button', { name: 'List' })
-        this.calenderViewButtonpage = page.getByRole('button', { name: 'Calendar' })
+        this.appointmentCardByPatient = (patientName: string) => this.page.locator('button[class*="_slotCard_"]').filter({  has: this.page.locator('div[class*="_apptPatient_"]', {hasText: patientName})});;
+        this.listView = this.page.getByRole('tab', { name: 'List' })
+        this.calenderViewButtonpage = this.page.getByRole('tab', { name: 'Calendar' })
         this.startVisitSection = page.locator('strong').filter({ hasText: 'Ready to Start Visit' })
         this.allDoctorDropdown = page.locator('select').filter({ has: page.locator('option', { hasText: 'All Doctors' }) });
         this.listViewName = (name: string) => this.page.locator('tbody tr').filter({ hasText: name }).getByText(name);
@@ -111,7 +111,10 @@ export class AppointmentsPage extends BasePage {
         this.HistoryOfPresentIllness = page.getByRole('textbox', { name: 'History of Present Illness' })
         this.successToast = page.getByRole('alert').filter({ hasText: 'Pre-treatment saved. New case created.' });
         // this.nextWeekButton = this.page.getByRole('button', { name: /next week/i });
-        this.nextWeekButton = page.locator('div._calendarHeader_5kjmu_125').locator('button').nth(1)
+        this.nextWeekButton = page.locator('div[class*="_calendarHeader"] button')
+    .filter({
+        has: page.locator('svg polyline[points="9 18 15 12 9 6"]')
+    });
         this.bookAnotherAppointmentButton = page.getByRole('button', { name: 'Book Another' })
         this.DiagnosisField = page.getByRole('textbox', { name: 'Diagnosis *' })
         this.RecommendedTreatmentField = page.getByRole('textbox', { name: 'Recommended Treatment / Notes' })
@@ -231,23 +234,23 @@ export class AppointmentsPage extends BasePage {
     async clickcalenderViewButtonpage() {
         await this.click(this.calenderViewButtonpage)
     }
-   async verifyAllDoctorDropdownByRole(role: string) {
+    async verifyAllDoctorDropdownByRole(role: string) {
 
-    if (role === "doctor") {
+        if (role === "doctor") {
 
-        await expect(
-            this.allDoctorDropdown,
-            "Expected All Doctor dropdown to be disabled for Doctor."
-        ).toBeDisabled();
+            await expect(
+                this.allDoctorDropdown,
+                "Expected All Doctor dropdown to be disabled for Doctor."
+            ).toBeDisabled();
 
-    } else if (role === "receptionist" || role === "owner") {
+        } else if (role === "receptionist" || role === "owner") {
 
-        await this.allDoctorDropdown.selectOption({
-            label: testData.Appointments.bookAppointment.AllDoctor
-        });
+            await this.allDoctorDropdown.selectOption({
+                label: testData.Appointments.bookAppointment.AllDoctor
+            });
 
+        }
     }
-}
     // async selectAllDoctor(doctorName: string): Promise<void> {
     //     await this.allDoctorDropdown.selectOption({
     //         label: doctorName
@@ -412,11 +415,11 @@ export class AppointmentsPage extends BasePage {
         }
     }
 
-    async selectpurposeDropdown(Review:string){
+    async selectpurposeDropdown(Review: string) {
         await this.purposeDropdown.selectOption(Review)
     }
-    async clickCallerPatient(callerPatient:string){
-        await this.fill(this.callerPatient,callerPatient)
+    async clickCallerPatient(callerPatient: string) {
+        await this.fill(this.callerPatient, callerPatient)
     }
 
 }

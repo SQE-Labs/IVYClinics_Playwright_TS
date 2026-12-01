@@ -10,7 +10,7 @@ test.describe("Activate Wallet Coupon", () => {
     });
 
     test("@receptionist, Verify that user is able to activate an unactivated wallet coupon for a particular patient", async ({ page, createpatient }) => {
-         const activateCouponPage = new ActivateWalletCouponPage(page);
+        const activateCouponPage = new ActivateWalletCouponPage(page);
         await activateCouponPage.clickbenifitLotTab();
         await activateCouponPage.clicknewLotButton();
 
@@ -112,4 +112,127 @@ test.describe("Activate Wallet Coupon", () => {
         });
     });
 
+    test("@receptionist, Verify that an expired wallet coupon cannot be activated", async ({ page }) => {
+
+        const activateCouponPage = new ActivateWalletCouponPage(page);
+
+        await test.step("Navigate to Activate Wallet Coupon", async () => {
+            await activateCouponPage.clickActiveWalletCoupon();
+
+            await expect(activateCouponPage.activatePageHeading)
+                .toBeVisible();
+        });
+
+        await test.step("Look up an expired coupon code", async () => {
+            await activateCouponPage.enterCouponCode(
+                testData.activateWalletCoupon.expiredCoupon
+            );
+
+            await activateCouponPage.clickLookUpButton();
+
+            await expect(activateCouponPage.expiredCouponMessage)
+                .toBeVisible();
+
+            await expect(activateCouponPage.expiredCouponMessage)
+                .toContainText(
+                    testData.activateWalletCoupon.expiredCouponMessage
+                );
+        });
+
+    });
+
+
+    test("@receptionist, Verify that an invalid wallet coupon code displays an appropriate validation message", async ({ page }) => {
+
+        const activateCouponPage = new ActivateWalletCouponPage(page);
+
+        await test.step("Navigate to Activate Wallet Coupon", async () => {
+            await activateCouponPage.clickActiveWalletCoupon();
+
+            await expect(activateCouponPage.activatePageHeading)
+                .toBeVisible();
+        });
+
+        await test.step("Enter an invalid coupon code", async () => {
+            await activateCouponPage.enterCouponCode(
+                testData.activateWalletCoupon.invalidCoupon
+            );
+
+            await activateCouponPage.clickLookUpButton();
+
+            await expect(activateCouponPage.invalidCouponMessage)
+                .toBeVisible();
+
+            await expect(activateCouponPage.invalidCouponMessage)
+                .toContainText(
+                    testData.activateWalletCoupon.invalidCouponMessage
+                );
+        });
+
+    });
+
+
+    test("@receptionist, Verify that a wallet coupon cannot be activated without selecting a patient", async ({ page }) => {
+
+        const activateCouponPage = new ActivateWalletCouponPage(page);
+        const lotCode = utils.generateProgramCode();
+        let couponCode = "";
+
+        await test.step("Create a benefit lot and generate coupon codes", async () => {
+
+            await activateCouponPage.clickbenifitLotTab();
+            await activateCouponPage.clicknewLotButton();
+
+            await activateCouponPage.selectProgram(testData.benefitLot.program);
+            await activateCouponPage.enterLotCode(lotCode);
+            await activateCouponPage.enterLotName(testData.benefitLot.lotName);
+            await activateCouponPage.enterWalletValue(testData.benefitLot.walletValue);
+            await activateCouponPage.enterExpiryDate(testData.benefitLot.expiryDate);
+            await activateCouponPage.selectDiscountTaxMode(testData.benefitLot.discountTaxMode);
+            await activateCouponPage.selectCodeGenerationMode(testData.benefitLot.codeGenerationMode);
+
+            await activateCouponPage.clickCreateButton();
+
+            await activateCouponPage.configureCapPercentage(testData.benefitLot.capPercentage);
+            await activateCouponPage.generateCouponCode();
+            await activateCouponPage.closeGenerateCouponPopup();
+
+            await expect(activateCouponPage.couponCodesHeading).toContainText("100");
+        });
+
+        await test.step("Find an unactivated coupon on the benefit lot", async () => {
+
+            await activateCouponPage.clickbenifitLot();
+            await activateCouponPage.clickFirstBenefitLot();
+
+            couponCode = await activateCouponPage.getFirstUnactivatedCouponCode();
+
+            expect(couponCode, "No unactivated coupon code found").not.toBe("");
+        });
+
+        await test.step("Look up the eligible wallet coupon", async () => {
+
+            await activateCouponPage.clickActiveWalletCoupon();
+
+            await expect(activateCouponPage.activatePageHeading).toBeVisible();
+
+            await activateCouponPage.enterCouponCode(couponCode);
+            await activateCouponPage.clickLookUpButton();
+
+            await expect(activateCouponPage.eligibleMessage).toBeVisible();
+        });
+
+        await test.step("Verify activation is blocked without selecting a patient", async () => {
+
+            await expect(activateCouponPage.selectPatientFirstMessage)
+                .toBeVisible();
+
+            await expect(activateCouponPage.activateWalletButton)
+                .toBeDisabled();
+
+        });
+    });
 });
+
+
+

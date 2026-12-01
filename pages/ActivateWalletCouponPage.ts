@@ -41,6 +41,18 @@ export class ActivateWalletCouponPage extends BasePage {
     readonly generateButton: Locator;
     readonly closeModalButton: Locator;
     readonly couponCodesHeading: Locator;
+    readonly activatePageHeading: Locator;
+    readonly eligibleMessage: Locator;
+    readonly alreadyActivatedText: Locator;
+    readonly activationPhoneHeading: Locator;
+    readonly selectPatientFirstMessage: Locator;
+    readonly walletActivatedHeading: Locator;
+    readonly activationSuccessfulHeading: Locator;
+    readonly summaryValue: (label: string) => Locator;
+    readonly couponTable: Locator;
+    readonly couponRows: Locator;
+    readonly expiredCouponMessage: Locator;
+    readonly invalidCouponMessage: Locator;
 
 
 
@@ -51,6 +63,15 @@ export class ActivateWalletCouponPage extends BasePage {
         this.pageHeading = page.getByRole("heading", {
             name: "Activate Wallet Coupon"
         });
+        this.expiredCouponMessage = page.getByText(
+            "Coupon expired on 2026-07-25 and cannot be activated.",
+            { exact: true }
+        );
+
+        this.invalidCouponMessage = page.getByText(
+            "No coupon found with this code.",
+            { exact: true }
+        );
         this.benifitLotTab = this.page.locator('span').filter({ hasText: 'Benefit Lots' })
 
         this.couponCodeInput = page.getByRole("textbox", {
@@ -131,6 +152,28 @@ export class ActivateWalletCouponPage extends BasePage {
         this.couponCodesHeading = page.getByRole('heading', {
             name: /Coupon Codes/
         });
+
+        this.activatePageHeading = page.getByRole("heading", {
+            name: "Activate Wallet Coupon"
+        });
+        this.eligibleMessage = page.getByText("Coupon is eligible for activation.");
+        this.alreadyActivatedText = page.getByText(/already activated/i);
+        this.activationPhoneHeading = page.getByRole("heading", {
+            name: "3. Activation phone"
+        });
+        this.selectPatientFirstMessage = page.getByText("Select a patient first.");
+        this.walletActivatedHeading = page.getByRole("heading", {
+            name: "Wallet activated"
+        });
+        this.activationSuccessfulHeading = page.getByRole("heading", {
+            name: "Activation successful"
+        });
+        this.summaryValue = (label: string) =>
+            page.getByText(label, { exact: true }).locator("..");
+        this.couponTable = page.locator("table").filter({
+            hasText: "ACTIVATED FOR"
+        });
+        this.couponRows = this.couponTable.locator("tbody tr");
 
     }
 
@@ -224,5 +267,26 @@ export class ActivateWalletCouponPage extends BasePage {
     async closeGenerateCouponPopup() {
         await this.closeModalButton.click();
     }
+
+    async getFirstUnactivatedCouponCode(): Promise<string> {
+        await this.waitForElement(this.couponRows.first());
+        const rowCount = await this.couponRows.count();
+
+        for (let i = 0; i < rowCount; i++) {
+            const cells = this.couponRows.nth(i).locator("td");
+            const couponCodeText = (await cells.nth(0).innerText()).trim();
+            const status = (await cells.nth(1).innerText()).trim().toUpperCase();
+            const activatedFor = (await cells.nth(4).innerText()).trim();
+            const notActivated =
+                activatedFor === "" || /^[—–-]+$/.test(activatedFor);
+
+            if (status === "GENERATED" && notActivated) {
+                return couponCodeText;
+            }
+        }
+
+        return "";
+    }
+    
 
 }

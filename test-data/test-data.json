@@ -124,7 +124,7 @@
       "RateCard": "XYZ",
       "BillDiscount": "FLat 500 (₹800.00)",
       "DiscountReason": "Group company employee",
-      "Employeename/ID": "123ID"
+      "Employeename": "123ID"
     },
     "ReceivePayment": {
       "Method": "Cash",
@@ -169,7 +169,11 @@
   },
   "activateWalletCoupon": {
     "notes": "Automated wallet coupon activation",
-    "alreadyUsedCoupon": "22BM7DH45CN3"
+    "alreadyUsedCoupon": "22BM7DH45CN3",
+     "expiredCoupon": "26U5EUQV5ZJ2",
+  "invalidCoupon": "26U5E",
+  "expiredCouponMessage": "Coupon expired on 2026-07-25 and cannot be activated.",
+  "invalidCouponMessage": "No coupon found with this code."
   }
   
 

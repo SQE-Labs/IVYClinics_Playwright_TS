@@ -43,7 +43,7 @@ test.describe("Appointments Page", () => {
                 testData.Appointments["createbill(pricing)"].DiscountReason
             );
             await billingPage.enterBusinessName(
-                testData.Appointments["createbill(pricing)"]["Employeename/ID"]
+                testData.Appointments["createbill(pricing)"].Employeename
             );
             await billingPage.clickApplyButton();
             const additionalBillDiscount =
@@ -178,7 +178,7 @@ test.describe("Appointments Page", () => {
                 testData.Appointments["createbill(pricing)"].DiscountReason
             );
             await billingPage.enterBusinessName(
-                testData.Appointments["createbill(pricing)"]["Employeename/ID"]
+                testData.Appointments["createbill(pricing)"].Employeename
             );
             await billingPage.clickApplyButton();
             const additionalBillDiscount =

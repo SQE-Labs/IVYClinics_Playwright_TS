@@ -6,11 +6,11 @@
       "localStorage": [
         {
           "name": "clinic_auth_token",
-          "value": "eyJhbGciOiJIUzUxMiJ9.eyJ0ZW5hbnRJZCI6ImEwZWViYzk5LTljMGItNGVmOC1iYjZkLTZiYjliZDM4MGExMSIsImVtYWlsIjoib3duZXJAZGVtby5jb20iLCJzdWIiOiJkMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJpYXQiOjE3OTU2ODg5ODUsImV4cCI6MTc5NTc3NTM4NX0.yHkM7iONRxC03OIPpIHdkhqJ9x0lLNC974-28BsNEb3tt5r6Ukciw90PeEZRn4P4BlY2LCpFFMUXHgY3c3y73w"
+          "value": "eyJhbGciOiJIUzUxMiJ9.eyJ0ZW5hbnRJZCI6ImEwZWViYzk5LTljMGItNGVmOC1iYjZkLTZiYjliZDM4MGExMSIsImVtYWlsIjoib3duZXJAZGVtby5jb20iLCJzdWIiOiJkMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJpYXQiOjE3OTYwNDAzOTMsImV4cCI6MTc5NjEyNjc5M30.Qc__mLLGry12HPxQWj_VM-495zTxQnFwfhpT_iqbxRWUli2CmuLX6acoYpBg5zjk4rNIQmjg0eXIMHeYdYf4nA"
         },
         {
           "name": "clinic_refresh_token",
-          "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJpYXQiOjE3OTU2ODg5ODUsImV4cCI6MTc5NjI5Mzc4NX0.ui-0Mg5AVyyUL34TLahAXmWnVKI5r4JxMIeBr805RVz41KpeRZ58Rt8vt_yX8xMzoIvauQuqwOM4gttcfK5TgA"
+          "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJpYXQiOjE3OTYwNDAzOTMsImV4cCI6MTc5NjY0NTE5M30.1m5iQ8p9KLAddAe9e_rcPLT8kIIboxHiIRQlqyGBHPVtS2p9iXljS_59222keofcv5wgMRxQPJQUPoMrWZe4ow"
         },
         {
           "name": "clinic_selected_id",

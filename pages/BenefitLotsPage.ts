@@ -35,8 +35,9 @@ export class BenefitLotsPage extends BasePage {
     readonly invalidCountMessage: Locator;
     readonly manualImportButton: Locator;
     readonly importButton: Locator;
-  readonly noCodesMessage: Locator;
-  readonly createdMessagePopup : Locator;
+    readonly noCodesMessage: Locator;
+    readonly createdMessagePopup: Locator;
+    readonly alertMessage: Locator;
 
 
     constructor(page: Page) {
@@ -93,7 +94,7 @@ export class BenefitLotsPage extends BasePage {
             /Enter a positive number of codes/i
         );
 
-          this.createdMessage = this.page.getByText('Created')
+        this.createdMessage = this.page.getByText('Created')
         this.manualImportButton = page.getByRole('button', {
             name: 'Manual Import'
         });
@@ -102,6 +103,7 @@ export class BenefitLotsPage extends BasePage {
             exact: true
         });
         this.noCodesMessage = page.getByText("No codes", { exact: true });
+        this.alertMessage = this.page.getByRole('alert')
     }
 
     async selectProgram(program: string) {
@@ -192,7 +194,7 @@ export class BenefitLotsPage extends BasePage {
     async clickGenerateButton() {
         await this.generateButton.click();
     }
-     async clickAddUpdateCapButton() {
+    async clickAddUpdateCapButton() {
         await this.page.getByRole('button', { name: 'Add / Update Cap' }).click();
     }
 
@@ -226,5 +228,5 @@ export class BenefitLotsPage extends BasePage {
     async getManualImportButton() {
         return this.manualImportButton;
     }
-    
+
 }

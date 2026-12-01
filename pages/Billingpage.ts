@@ -111,7 +111,7 @@ export class BillingPage extends BasePage {
         this.discountReason = this.page.locator("#discount-reason");
         //this.addCap = this.page.getByRole('button', { name: 'Add Excluded Services' })this.businessName = this.page.getByText("Employee name / ID*");
         
-        
+        this.businessName = this.page.getByText('Employee name / ID*', { exact: true })
 
         this.applyButton = this.page.getByRole("button", {
             name: "Apply",
