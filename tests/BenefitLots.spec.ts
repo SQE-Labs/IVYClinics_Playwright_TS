@@ -9,7 +9,7 @@ test.describe("Benefit Lots Page", () => {
         await page.goto("/benefit-lots");
     });
     //Positive test case
-    test(" @@receptionist,@hero Verify that user is able to create a Benefit Lot", async ({ page }) => {
+    test(" @@receptionist, Verify that user is able to create a Benefit Lot", async ({ page }) => {
         const benefitLotsPage = new BenefitLotsPage(page);
         await test.step("Navigate to the Appointment Registration Page", async () => {
             await benefitLotsPage.clickbenifitLotTab();
