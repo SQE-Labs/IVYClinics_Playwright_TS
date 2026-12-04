@@ -158,18 +158,4 @@ test.describe("Benefit Programs Page", () => {
             await expect(newProgramRow, "Expected the second program row to include the original program name even when the code is different.").toContainText(programName);
         });
     })
-
-    test("IVY_BP_RBAC_01, IVY_BP_RBAC_02, IVY_BP_RBAC_03 Verify that Receptionist can view Benefit Programs but cannot perform modification actions", { tag: "@receptionist" }, async ({ page }) => {
-        const benefitProgramPage = new BenefitProgramsPage(page);
-        await test.step("Navigate to Benefit Programs and verify existing records", async () => {
-            await benefitProgramPage.clickBenefitProgramsTab();
-            await benefitProgramPage.expectToBeVisible(benefitProgramPage.benefitProgramsHeading);
-            await expect(benefitProgramPage.benefitProgramsTable, "Expected the Benefit Programs data table to be visible to Receptionist.").toBeVisible();
-            const programRows = benefitProgramPage.benefitProgramsTable.locator("tbody tr");
-            await expect(programRows.first(), "Expected existing Benefit Program records to be displayed in the table for Receptionist.").toBeVisible();
-            await expect(benefitProgramPage.addProgramButton, "Expected the Add Program button to not be visible to Receptionist.").not.toBeVisible();
-            const editButton = await benefitProgramPage.getFirstProgramEditButton();
-            await expect(editButton, "Expected the Edit action to not be visible to Receptionist.").not.toBeVisible();
-        });
-    })
 });

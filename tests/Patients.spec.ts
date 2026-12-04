@@ -126,7 +126,9 @@ test.describe("Patients Page", () => {
             console.log(createpatient.firstName)
             await patientsPage.enterSearchField(createpatient.Mrn);
             await patientsPage.clickViewButton(createpatient.Mrn);
-            await patientsPage.clickbackButtonPatientProfile()
+           await patientsPage.clickbackButtonPatientProfile()
+          //await patientsPage.clickbackButtonPatient
+
         })
         await test.step("Navigate to book appointment page ", async () => {
             await patientsPage.enterSearchField(createpatient.Mrn);
@@ -166,7 +168,7 @@ test.describe("Patients Page", () => {
             await patientsPage.enterPhoneNumberField(testData.newPatientForm.phoneNumbertest1)
             await patientsPage.clickSavePatientButton();
             await expect(patientsPage.firstNameValidationMessage, "Expected the first name validation error to appear when the value contains unsupported characters.").toContainText("First name can only contain letters, spaces, hyphens, apostrophes, and periods")
-            await expect(patientsPage.phoneNumberValidationMessage, "Expected a valid mobile number message to appear when the entered phone number is invalid.").toContainText("Enter a valid 10-digit mobile number (e.g. 9876543210, 09876543210, or +91 98765 43210).");
+            await expect(patientsPage.phoneNumberValidationMessage, "Expected a valid mobile number message to appear when the entered phone number is invalid.").toContainText("Enter a valid 10-digit mobile number (e.g. 9876543210, 09876543210, or +91 98765 43210), or an international number with its country code (e.g. +1 415 555 2671).");
             await patientsPage.entercontactPhoneField(testData.newPatientForm.contactPhoneTest)
         })
         await test.step("Verify the Indian mobile number and first name character validation message after filling all required fields", async () => {
