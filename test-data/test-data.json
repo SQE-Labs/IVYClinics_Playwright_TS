@@ -34,6 +34,237 @@
   "dashboard": {
     "clinics": [
       "Sector 8C, Chandigarh"
+    ],
+    "brandName": "ClinixOs Staging",
+    "clinicName": "Sector 8C, Chandigarh",
+    "userName": "Demo Owner",
+    "role": "Owner",
+    "versionPattern": "^ClinicOS v\\d+\\.\\d+\\.\\d+$",
+    "versionHref": "/about",
+    "quickActions": [
+      {
+        "name": "New Patient",
+        "href": "/patients/new"
+      },
+      {
+        "name": "Book Appointment",
+        "href": "/appointments/new"
+      }
+    ],
+    "banner": {
+      "addButton": "Add banner"
+    },
+    "summaryCards": [
+      {
+        "label": "Appointments today",
+        "href": "/appointments",
+        "valuePattern": "^\\d+$",
+        "subPattern": "^\\d+ upcoming · \\d+ completed$"
+      },
+      {
+        "label": "Collected today",
+        "href": "/admin/collections",
+        "valuePattern": "^₹[\\d,]+(\\.\\d+)?$",
+        "subPattern": "^\\d+ receipts? recorded$"
+      },
+      {
+        "label": "Follow-ups due",
+        "href": "/follow-ups",
+        "valuePattern": "^\\d+$",
+        "subPattern": "^(\\d+ overdue · )?\\d+ done$"
+      },
+      {
+        "label": "Open draft bills",
+        "href": "/billing",
+        "valuePattern": "^\\d+$",
+        "subPattern": "^₹[\\d,]+(\\.\\d+)? ready to finalize$"
+      }
+    ],
+    "nextUp": {
+      "title": "Next up today",
+      "tabs": [
+        "All",
+        "Upcoming",
+        "Completed"
+      ],
+      "emptyMessage": "No appointments scheduled for today.",
+      "allAppointmentsLink": {
+        "name": "All appointments →",
+        "href": "/appointments"
+      },
+      "bookAppointmentLink": {
+        "name": "Book an appointment →",
+        "href": "/appointments/new"
+      }
+    },
+    "workspacesTitle": "Workspaces",
+    "workspaces": [
+      {
+        "name": "Follow-ups",
+        "href": "/follow-ups",
+        "subPattern": "^(\\d+ overdue · )?\\d+ due today$"
+      },
+      {
+        "name": "Collections & POS",
+        "href": "/admin/collections",
+        "subPattern": "^\\d+ receipts? today · \\d+ draft bills?$"
+      },
+      {
+        "name": "Insights",
+        "href": "/admin/mis",
+        "subPattern": "^Revenue, GST & speciality split$"
+      },
+      {
+        "name": "Patients",
+        "href": "/patients",
+        "subPattern": "^Records, treatment plans & wallets$"
+      },
+      {
+        "name": "Communications",
+        "href": "/communications",
+        "subPattern": "^WhatsApp queue & delivery status$"
+      },
+      {
+        "name": "Doctor Roster",
+        "href": "/admin/doctor-roster",
+        "subPattern": "^Clinic schedules & availability$"
+      }
+    ],
+    "sideNavMain": [
+      {
+        "label": "Dashboard",
+        "href": "/"
+      },
+      {
+        "label": "Insights",
+        "href": "/admin/mis"
+      },
+      {
+        "label": "POS Transactions",
+        "href": "/admin/pos-transactions"
+      },
+      {
+        "label": "Collections",
+        "href": "/admin/collections"
+      },
+      {
+        "label": "Patients",
+        "href": "/patients"
+      },
+      {
+        "label": "Appointments",
+        "href": "/appointments"
+      },
+      {
+        "label": "Follow-ups",
+        "href": "/follow-ups"
+      },
+      {
+        "label": "Communications",
+        "href": "/communications"
+      }
+    ],
+    "sideNavAdmin": [
+      {
+        "label": "Org Settings",
+        "href": "/admin/settings/org"
+      },
+      {
+        "label": "Clinics",
+        "href": "/admin/settings/clinics"
+      },
+      {
+        "label": "Departments",
+        "href": "/admin/departments"
+      },
+      {
+        "label": "Specialities",
+        "href": "/admin/specialities"
+      },
+      {
+        "label": "Staff & Roles",
+        "href": "/admin/staff"
+      },
+      {
+        "label": "Access Control",
+        "href": "/admin/access-control"
+      },
+      {
+        "label": "Doctor Roster",
+        "href": "/admin/doctor-roster"
+      },
+      {
+        "label": "Treatments / Procedures",
+        "href": "/admin/services"
+      },
+      {
+        "label": "Medicines",
+        "href": "/admin/medicines"
+      },
+      {
+        "label": "Investigations",
+        "href": "/admin/investigations"
+      },
+      {
+        "label": "Price Groups",
+        "href": "/admin/price-groups"
+      },
+      {
+        "label": "Discount Schemes",
+        "href": "/admin/discount-schemes"
+      },
+      {
+        "label": "Company Billing",
+        "href": "/admin/company-billing"
+      },
+      {
+        "label": "Benefit Programs",
+        "href": "/admin/benefits/programs"
+      },
+      {
+        "label": "Benefit Lots",
+        "href": "/admin/benefits/lots"
+      },
+      {
+        "label": "Distribution Batches",
+        "href": "/admin/benefits/distribution"
+      },
+      {
+        "label": "Activate Wallet Coupon",
+        "href": "/admin/benefits/activate"
+      },
+      {
+        "label": "Rx Print Settings",
+        "href": "/admin/rx-settings"
+      },
+      {
+        "label": "Invoice Settings",
+        "href": "/admin/invoice-settings"
+      },
+      {
+        "label": "Document Types",
+        "href": "/admin/document-types"
+      },
+      {
+        "label": "WhatsApp Settings",
+        "href": "/admin/whatsapp-settings"
+      },
+      {
+        "label": "Report & Alert Recipients",
+        "href": "/admin/notification-recipients"
+      },
+      {
+        "label": "API Access",
+        "href": "/admin/api-keys"
+      },
+      {
+        "label": "Audit Log",
+        "href": "/admin/audit-logs"
+      },
+      {
+        "label": "Reports",
+        "href": "/admin/reports"
+      }
     ]
   },
   "newPatientForm": {
@@ -134,9 +365,8 @@
       "Amount2": "100000000"
     }
   },
-   "createBill": {
+  "createBill": {
     "firstTreatment": "Chemical Peel – Salicylic Acid",
-
     "ReceivePayment(outstandingdue)": {
       "Method": "Card",
       "ReceiveAmount": "10000"
@@ -159,8 +389,8 @@
     "discountTaxMode": "Before Tax (default)",
     "codeGenerationMode": "System Auto-Generated",
     "notes": "Automation test",
-     "codeGenerationMode2": "MANUAL_IMPORT",
-      "couponCodeCount": 2,
+    "codeGenerationMode2": "MANUAL_IMPORT",
+    "couponCodeCount": 2,
     "capPercentage": "50",
     "manualCouponCodes": [
       "BA2600001",
@@ -170,11 +400,51 @@
   "activateWalletCoupon": {
     "notes": "Automated wallet coupon activation",
     "alreadyUsedCoupon": "22BM7DH45CN3",
-     "expiredCoupon": "26U5EUQV5ZJ2",
-  "invalidCoupon": "26U5E",
-  "expiredCouponMessage": "Coupon expired on 2026-07-25 and cannot be activated.",
-  "invalidCouponMessage": "No coupon found with this code."
-  }
+    "expiredCoupon": "26U5EUQV5ZJ2",
+    "invalidCoupon": "26U5E",
+    "expiredCouponMessage": "Coupon expired on 2026-07-25 and cannot be activated.",
+    "invalidCouponMessage": "No coupon found with this code."
+  },
+  "communications": {
+    "pageTitle": "Communications",
+    "subtitle": "WhatsApp message activity and delivery status",
+    "statLabels": [
+      "Total",
+      "Sent",
+      "Pending / Retry",
+      "Failed"
+    ],
   
-
+    "pageSize": 50,
+    "sources": [
+      "Instant",
+      "Scheduled"
+    ],
+    "statusFilters": [
+      {
+        "value": "SENT",
+        "label": "Sent"
+      },
+      {
+        "value": "FAILED",
+        "label": "Failed"
+      },
+      {
+        "value": "PENDING",
+        "label": "Pending"
+      },
+      {
+        "value": "CLAIMED",
+        "label": "Processing"
+      },
+      {
+        "value": "RETRY",
+        "label": "Retry"
+      },
+      {
+        "value": "CANCELLED",
+        "label": "Cancelled"
+      }
+    ]
+  }
 }

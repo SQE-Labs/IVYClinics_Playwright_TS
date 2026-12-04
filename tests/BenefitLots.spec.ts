@@ -9,7 +9,7 @@ test.describe("Benefit Lots Page", () => {
         await page.goto("/benefit-lots");
     });
     //Positive test case
-    test("@receptionist, @sample,Verify that user is able to create a Benefit Lot", async ({ page }) => {
+    test(" @@receptionist,@hero Verify that user is able to create a Benefit Lot", async ({ page }) => {
         const benefitLotsPage = new BenefitLotsPage(page);
         await test.step("Navigate to the Appointment Registration Page", async () => {
             await benefitLotsPage.clickbenifitLotTab();
@@ -25,11 +25,11 @@ test.describe("Benefit Lots Page", () => {
         await benefitLotsPage.selectCodeGenerationMode(testData.benefitLot.codeGenerationMode);
         await benefitLotsPage.enterNotes(testData.benefitLot.notes);
         await benefitLotsPage.clickCreateButton();
-    //     await expect(page.getByText(lotCode)).toBeVisible();
+        //     await expect(page.getByText(lotCode)).toBeVisible();
         await expect(benefitLotsPage.alertMessage, "Expected benefit lot created message to be visible.").toBeVisible();
     });
     //Negative test case
-    test("@receptionist,Verify validation Message appears when user try to enter privious date in expiry date", async ({ page }) => {
+    test("Verify validation Message appears when user try to enter privious date in expiry date", async ({ page }) => {
         const benefitLotsPage = new BenefitLotsPage(page);
         await test.step("Navigate to the Appointment Registration Page", async () => {
             await benefitLotsPage.clickbenifitLotTab();
@@ -60,7 +60,7 @@ test.describe("Benefit Lots Page", () => {
 
     });
     //positive test case
-    test("@receptionist,Verify that user is able to add cap and gernate coupon in Benefit Lot", async ({ page }) => {
+    test("Verify that user is able to add cap and gernate coupon in Benefit Lot", async ({ page }) => {
         const benefitLotsPage = new BenefitLotsPage(page);
         await test.step("Navigate to the Appointment Registration Page", async () => {
             await benefitLotsPage.clickbenifitLotTab();
@@ -81,7 +81,7 @@ test.describe("Benefit Lots Page", () => {
     });
 
 
-    test("@receptionist, Verify coupon generation with 50% and gernates 100 coupon", async ({ page }) => {
+    test(" Verify coupon generation with 50% and gernates 100 coupon", async ({ page }) => {
         const benefitLotsPage = new BenefitLotsPage(page);
 
         await benefitLotsPage.clickbenifitLotTab();
@@ -103,12 +103,12 @@ test.describe("Benefit Lots Page", () => {
         await benefitLotsPage.configureCapPercentage("50");
         await benefitLotsPage.generateCouponCode();
         await benefitLotsPage.closeGenerateCouponPopup();
-       // await expect(page.getByText(lotCode)).toBeVisible();
+        // await expect(page.getByText(lotCode)).toBeVisible();
         await expect(benefitLotsPage.couponCodesHeading).toContainText('100');
 
     });
 
-    test("@receptionist, Verify validation message appears when user enters a negative coupon count", async ({ page }) => {
+    test("Verify validation message appears when user enters a negative coupon count", async ({ page }) => {
         const benefitLotsPage = new BenefitLotsPage(page);
         await benefitLotsPage.clickbenifitLotTab();
         await benefitLotsPage.clicknewLotButton();
@@ -136,7 +136,7 @@ test.describe("Benefit Lots Page", () => {
     });
 
 
-    test("@receptionist, Verify user is able to create Benefit Lot and import manual coupon codes", async ({ page }) => {
+    test(" Verify user is able to create Benefit Lot and import manual coupon codes", async ({ page }) => {
 
         const benefitLotsPage = new BenefitLotsPage(page);
 
@@ -195,7 +195,7 @@ test.describe("Benefit Lots Page", () => {
     });
 
 
-    test("@receptionist, Verify validation message appears when importing manual coupon codes without entering codes", async ({ page }) => {
+    test("Verify validation message appears when importing manual coupon codes without entering codes", async ({ page }) => {
 
         const benefitLotsPage = new BenefitLotsPage(page);
 
