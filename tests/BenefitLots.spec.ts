@@ -9,25 +9,43 @@ test.describe("Benefit Lots Page", () => {
         await page.goto("/benefit-lots");
     });
     //Positive test case
-    test(" @@receptionist, Verify that user is able to create a Benefit Lot", async ({ page }) => {
-        const benefitLotsPage = new BenefitLotsPage(page);
-        await test.step("Navigate to the Appointment Registration Page", async () => {
-            await benefitLotsPage.clickbenifitLotTab();
-            await benefitLotsPage.clicknewLotButton();
-        })
-        await benefitLotsPage.selectProgram(testData.benefitLot.program);
-        const lotCode = utils.generateProgramCode()
-        await benefitLotsPage.enterLotCode(lotCode);
-        await benefitLotsPage.enterLotName(testData.benefitLot.lotName);
-        await benefitLotsPage.enterWalletValue(testData.benefitLot.walletValue);
-        await benefitLotsPage.enterExpiryDate(testData.benefitLot.expiryDate);
-        await benefitLotsPage.selectDiscountTaxMode(testData.benefitLot.discountTaxMode);
-        await benefitLotsPage.selectCodeGenerationMode(testData.benefitLot.codeGenerationMode);
-        await benefitLotsPage.enterNotes(testData.benefitLot.notes);
-        await benefitLotsPage.clickCreateButton();
-        //     await expect(page.getByText(lotCode)).toBeVisible();
-        await expect(benefitLotsPage.alertMessage, "Expected benefit lot created message to be visible.").toBeVisible();
+  test("@receptionist, Verify that user is able to create a Benefit Lot", async ({ page }) => {
+
+    const benefitLotsPage = new BenefitLotsPage(page);
+    const role = process.env.USER_TYPE!;
+
+    await test.step("Navigate to the Benefit Lots Page", async () => {
+        await benefitLotsPage.clickbenifitLotTab();
     });
+
+    await benefitLotsPage.verifyNewLotButtonByRole(role);
+
+    if (role === "receptionist") {
+        return;
+    }
+
+    await benefitLotsPage.clicknewLotButton();
+
+    await benefitLotsPage.selectProgram(testData.benefitLot.program);
+
+    const lotCode = utils.generateProgramCode();
+
+    await benefitLotsPage.enterLotCode(lotCode);
+    await benefitLotsPage.enterLotName(testData.benefitLot.lotName);
+    await benefitLotsPage.enterWalletValue(testData.benefitLot.walletValue);
+    await benefitLotsPage.enterExpiryDate(testData.benefitLot.expiryDate);
+    await benefitLotsPage.selectDiscountTaxMode(testData.benefitLot.discountTaxMode);
+    await benefitLotsPage.selectCodeGenerationMode(testData.benefitLot.codeGenerationMode);
+    await benefitLotsPage.enterNotes(testData.benefitLot.notes);
+
+    await benefitLotsPage.clickCreateButton();
+
+    await expect(
+        benefitLotsPage.alertMessage,
+        "Expected benefit lot created message to be visible."
+    ).toBeVisible();
+
+});
     //Negative test case
     test("Verify validation Message appears when user try to enter privious date in expiry date", async ({ page }) => {
         const benefitLotsPage = new BenefitLotsPage(page);

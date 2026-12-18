@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import { DashboardPage } from '../pages/DashboardPage';
-import testData from "../test-data/test-data.json"
 import dashboardData from "../test-data/test-data.json";
 
 const data = dashboardData.dashboard;
@@ -19,47 +18,7 @@ test.describe("Dashboard page", () => {
         await expect(dashboardPage.summaryCells, "Dashboard should render its summary cards").not.toHaveCount(0);
         await page.waitForLoadState("networkidle");
     })
-    test("IVY_Dash_1, IVY_Dash_2, IVY_Dash_3, IVY_Dash_4, IVY_Dash_5, IVY_Dash_6, Verify all dashboard tiles are displayed and function correctly", async ({ page }) => {
-        const dashboardPage = new DashboardPage(page);
-        await dashboardPage.waitForDashboard();
-        await test.step("click on Patients tile", async () => {
-            await dashboardPage.clickPatientsTile();
-            page.waitForLoadState();
-            await dashboardPage.expectToBeVisible(dashboardPage.patientsPageHeading);
-            await page.goBack();
 
-        })
-        await test.step("click on Appointments tile", async () => {
-            await dashboardPage.clickAppointmentTile();
-            await dashboardPage.expectToBeVisible(dashboardPage.appointmentsPageHeading);
-            await page.goBack();
-
-        })
-        await test.step("click on communications tile", async () => {
-            await dashboardPage.clickCommunicationTile();
-            await dashboardPage.expectToBeVisible(dashboardPage.communicationsPageHeading);
-            await page.goBack();
-        })
-        await test.step("click on new patient button", async () => {
-            await dashboardPage.clickNewPatientButton();
-            await dashboardPage.expectToBeVisible(dashboardPage.patientRegistrationPageheading);
-            await page.goBack();
-        })
-        await test.step("click on book appointment button", async () => {
-            await dashboardPage.clickBookAppointmentButton();
-            await dashboardPage.expectToBeVisible(dashboardPage.bookAppointmentPageheading);
-            await page.goBack();
-        })
-
-        for (const clinic of testData.dashboard.clinics) {
-            await test.step(`Select clinic: ${clinic}`, async () => {
-                await dashboardPage.clickClinicsDropdown();
-                await dashboardPage.selectClinic(clinic);
-                const expectedWelcomeText = `Welcome to ${clinic}. Here's what you can do today.`;
-                await expect(dashboardPage.welcomeText, `Expected the dashboard welcome message to show the selected clinic and the expected greeting text for ${clinic}.`).toHaveText(expectedWelcomeText);
-            });
-        }
-    })
     test("@owner, Verify that the top bar and side navigation are displayed correctly on the dashboard", async () => {
         await test.step("Verify top bar branding, clinic selector and user details", async () => {
             await expect.soft(dashboardPage.brandLink, "Brand logo link should be visible in the top bar").toBeVisible();

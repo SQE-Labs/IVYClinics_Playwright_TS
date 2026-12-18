@@ -228,5 +228,18 @@ export class BenefitLotsPage extends BasePage {
     async getManualImportButton() {
         return this.manualImportButton;
     }
+    async verifyNewLotButtonByRole(role: string) {
+    if (role === "receptionist") {
+        await expect(
+            this.newLotButton,
+            "Expected New Lot button not to be visible for Receptionist."
+        ).not.toBeVisible();
+    } else {
+        await expect(
+            this.newLotButton,
+            "Expected New Lot button to be visible for other roles."
+        ).toBeVisible();
+    }
+}
    
 }

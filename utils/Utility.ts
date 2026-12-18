@@ -53,13 +53,17 @@ export class utils {
     }
 
     static generateRandomCouponCodes(count: number): string[] {
-    const codes = new Set<string>();
+        const codes = new Set<string>();
 
-    while (codes.size < count) {
-        const randomNumber = Math.floor(1000000 + Math.random() * 9000000);
-        codes.add(`CA${randomNumber}`);
+        while (codes.size < count) {
+            const randomNumber = Math.floor(1000000 + Math.random() * 9000000);
+            codes.add(`CA${randomNumber}`);
+        }
+
+        return [...codes];
     }
-
-    return [...codes];
-}
+    static generateServiceCode(): string {
+        const randomNumber = Math.floor(100000 + Math.random() * 900000);
+        return `SRV-${randomNumber}`;
+    }
 }

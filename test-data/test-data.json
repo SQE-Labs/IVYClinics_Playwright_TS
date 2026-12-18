@@ -414,7 +414,6 @@
       "Pending / Retry",
       "Failed"
     ],
-  
     "pageSize": 50,
     "sources": [
       "Instant",
@@ -446,5 +445,52 @@
         "label": "Cancelled"
       }
     ]
-  }
+  },
+  "treatmentCatalog": {
+    "departments": [
+      {
+        "name": "All Departments",
+        "value": ""
+      },
+      {
+        "name": "Dental",
+        "value": "e1000000-0000-0000-0000-000000000001"
+      },
+      {
+        "name": "Skin",
+        "value": "e1000000-0000-0000-0000-000000000002"
+      },
+      {
+        "name": "Hair",
+        "value": "e1000000-0000-0000-0000-000000000003"
+      },
+      {
+        "name": "FAS",
+        "value": "1bcc1fae-f69c-4bc9-a78c-798b79f34191"
+      },
+      {
+        "name": "hgf",
+        "value": "ee552ea4-27bd-4880-8887-80b1a6f786cc"
+      },
+      {
+        "name": "Derma",
+        "value": "7ea3315f-eabf-4a07-98ff-d29200b8a462"
+      }
+    ],
+    "searchTreatment": "Chemical Peel"
+  },
+  "treatment": {
+    "department": "Dental",
+    "category": "PROCEDURE",
+    "walletRedemptionBucket": "TREATMENT",
+    "serviceCodePrefix": "SRV",
+    "serviceName": "Dental Cleaning",
+    "description": "Routine dental cleaning procedure",
+    "defaultPrice": "1500",
+    "appointmentDuration": "30",
+    "active": true,
+    "taxableService": false,
+    "hsn": "",
+     "duplicateServiceCode": "TEST"
+} 
 }

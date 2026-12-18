@@ -13,7 +13,7 @@ test.describe("Communications", () => {
         comms = new CommunicationsPage(page);
         await comms.open();
     });
-    test("@owner,@receptionist, Verify that Communications page loads with heading, subtitle and refresh button", async ({ page }) => {
+    test("@owner,@receptionist,@doctor, Verify that Communications page loads with heading, subtitle and refresh button", async ({ page }) => {
         await test.step("Verify page header", async () => {
             await expect(comms.pageHeading, "Expected the Communications page heading to match the configured page title.").toHaveText(data.pageTitle);
             await expect(comms.pageSubtitle, "Expected the Communications page subtitle to be visible.").toBeVisible();
@@ -25,7 +25,7 @@ test.describe("Communications", () => {
         });
     });
 
-    test("@owner,@receptionist, Verify that Communications menu is highlighted as active in the side navigation", async () => {
+    test("@owner,@receptionist,@doctor, Verify that Communications menu is highlighted as active in the side navigation", async () => {
         await expect(comms.sideNavLink, "Expected the Communications menu to be highlighted as the active navigation item.").toHaveAttribute("aria-current", "page");
     });
     test("@owner, Verify that all stat cards (Total, Sent, Pending / Retry, Failed) are displayed with numeric values", async () => {
@@ -39,7 +39,7 @@ test.describe("Communications", () => {
         }
     });
 
-    test("@owner,@receptionist Verify that Sent, Pending / Retry and Failed counts do not exceed the Total count", async () => {
+    test("@owner,@receptionist,@doctor Verify that Sent, Pending / Retry and Failed counts do not exceed the Total count", async () => {
         const total = await comms.getStatValue("Total");
         const sent = await comms.getStatValue("Sent");
         const pending = await comms.getStatValue("Pending / Retry");
@@ -51,7 +51,7 @@ test.describe("Communications", () => {
         expect(sent + pending + failed, "Sum of buckets must not exceed Total").toBeLessThanOrEqual(total);
     });
 
-    test("@owner,@receptionist, Verify that the table shows at most one page of rows and each row has a Details button", async () => {
+    test("@owner,@receptionist,@doctor, Verify that the table shows at most one page of rows and each row has a Details button", async () => {
         const rowCount = await comms.getRowCount();
         expect(rowCount, "Expected the Communications table to show at least one message row.").toBeGreaterThan(0);
         expect(rowCount, `Expected no more than ${data.pageSize} rows to be displayed on the current page.`).toBeLessThanOrEqual(data.pageSize);
@@ -61,7 +61,7 @@ test.describe("Communications", () => {
         }
     });
 
-    test("@owner,@receptionist, Verify that every row has a valid Source badge (Instant / Scheduled)", async () => {
+    test("@owner,@receptionist,@doctor, Verify that every row has a valid Source badge (Instant / Scheduled)", async () => {
         const sources = await comms.getColumnTexts(COL.SOURCE);
         expect(sources.length, "Expected the Communications table to contain at least one Source value.").toBeGreaterThan(0);
         for (const s of sources) {
@@ -69,7 +69,7 @@ test.describe("Communications", () => {
         }
     });
 
-    test("@owner,@receptionist, Verify that every row has a non-empty Status and Time value", async () => {
+    test("@owner,@receptionist,@doctor, Verify that every row has a non-empty Status and Time value", async () => {
         const statuses = await comms.getColumnTexts(COL.STATUS);
         const times = await comms.getColumnTexts(COL.TIME);
         const validStatuses = data.statusFilters.map((s) => s.label).concat(["Cancelled"]);
@@ -83,7 +83,7 @@ test.describe("Communications", () => {
         }
     });
 
-    test("@owner,@receptionist, Verify that cancelled messages show their scheduled time instead of a sent time", async () => {
+    test("@owner,@receptionist,@doctor Verify that cancelled messages show their scheduled time instead of a sent time", async () => {
         await comms.selectStatus("CANCELLED");
 
         const count = await comms.getRowCount();
@@ -94,7 +94,7 @@ test.describe("Communications", () => {
             expect(t, `Expected cancelled message Time "${t}" to use the scheduled time format.`).toMatch(/^Scheduled\s/);
         }
     });
-    test("@owner,@receptionist, Verify that Event column shows friendly labels and not raw enum names", async () => {
+    test("@owner,@receptionist,@doctor Verify that Event column shows friendly labels and not raw enum names", async () => {
         test.fail(true, "Known issue: events like CUSTOMER_APPOINTMENT_CONFIRMED / RX_PDF are shown unformatted");
 
         const events = await comms.getColumnTexts(COL.EVENT);
@@ -108,7 +108,7 @@ test.describe("Communications", () => {
         await expect(comms.eventFilter, "Expected the Event filter to default to All Events.").toHaveValue("");
     });
 
-    test("@owner,@receptionist, Verify that filtering by Sent status shows only Sent messages", async () => {
+    test("@owner,@receptionist,@doctor, Verify that filtering by Sent status shows only Sent messages", async () => {
         await comms.selectStatus("SENT");
         await expect(comms.tableRows.first(), "Expected at least one message row to be visible after filtering by Sent status.").toBeVisible();
 
@@ -134,7 +134,7 @@ test.describe("Communications", () => {
         });
     }
 
-    test("@owner,@receptionist, Verify that resetting filters to All shows the full list again", async () => {
+    test("@owner,@receptionist,@doctor, Verify that resetting filters to All shows the full list again", async () => {
         await comms.selectStatus("CANCELLED");
         const filteredCount = await comms.getRowCount();
 
@@ -148,7 +148,7 @@ test.describe("Communications", () => {
             }, "Expected All filters to restore the full Communications list.")
             .toBe(true);
     });
-    test("@owner,@receptionist, Verify that pagination info and page indicator are displayed correctly on first page", async () => {
+    test("@owner,@receptionist,@doctor, Verify that pagination info and page indicator are displayed correctly on first page", async () => {
         const info = await comms.getPaginationInfo();
         const pages = await comms.getPageNumbers();
 
@@ -163,7 +163,7 @@ test.describe("Communications", () => {
         }
     });
 
-    test("@owner,@receptionist, Verify that user can move to the next page and back using pagination", async () => {
+    test("@owner,@receptionist,@doctor, Verify that user can move to the next page and back using pagination", async () => {
         const first = await comms.getPageNumbers();
         test.skip(first.total < 2, "Only one page of data available");
 
@@ -184,7 +184,7 @@ test.describe("Communications", () => {
         });
     });
 
-    test("@owner,@receptionist, Verify that Next button is disabled on the last page", async () => {
+    test("@owner,@receptionist,@doctor, Verify that Next button is disabled on the last page", async () => {
         const first = await comms.getPageNumbers();
         test.skip(first.total < 2, "Only one page of data available");
 
@@ -195,7 +195,7 @@ test.describe("Communications", () => {
         await expect(comms.nextButton, "Expected the Next button to be disabled on the last page.").toBeDisabled();
         await expect(comms.previousButton, "Expected the Previous button to be enabled on the last page.").toBeEnabled();
     });
-    test("@owner,@receptionist, Verify that Refresh button reloads the message list without breaking the page", async () => {
+    test("@owner,@receptionist,@doctor, Verify that Refresh button reloads the message list without breaking the page", async () => {
         await comms.clickRefresh();
 
         await expect(comms.pageHeading, "Expected the Communications heading to remain visible after Refresh.").toBeVisible();
@@ -205,7 +205,7 @@ test.describe("Communications", () => {
         }
     });
 
-    test("@owner,@receptionist, Verify that applied filters are retained after clicking Refresh", async () => {
+    test("@owner,@receptionist,@doctor, Verify that applied filters are retained after clicking Refresh", async () => {
         await comms.selectStatus("SENT");
         await comms.clickRefresh();
 
@@ -217,11 +217,11 @@ test.describe("Communications", () => {
             }, "Expected refreshed results to continue showing only Sent messages.")
             .toBe(true);
     });
-    test("@owner,@receptionist, Verify that clicking Details on a message opens its details view", async () => {
+    test("@owner,@receptionist,@doctor, Verify that clicking Details on a message opens its details view", async () => {
         await comms.clickRowDetails(0);
         await expect(comms.detailsPanel, "Expected the communication Details panel to open after clicking Details.").toBeVisible();
     });
-    test("@owner,@receptionist, Verify that selecting each Status filter option shows only messages with that status", async () => {
+    test("@owner,@receptionist,@doctor, Verify that selecting each Status filter option shows only messages with that status", async () => {
         for (const option of testData.communications.statusFilters) {
             const exactStatus = new RegExp(`^\\s*${escapeRegex(option.label)}\\s*$`, "i");
 
