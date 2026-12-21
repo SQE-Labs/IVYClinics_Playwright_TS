@@ -118,6 +118,7 @@ export class PatientsPage extends BasePage {
     readonly previousButton: Locator;
     readonly formCancelButton: Locator;
     readonly noCancelButton: Locator;
+    readonly backButtonPatient: Locator
 
 
 
@@ -177,7 +178,7 @@ export class PatientsPage extends BasePage {
         this.usesTabaccoCheckBox = page.getByLabel('Uses Tobacco')
         this.phoneFieldLabel = (phone: string) => page.locator("//span[text()='Phone']/following::span[1]")
         this.firstNameValidationMessage = page.locator('#first-name-error')
-        this.backButtonPatientProfile = page.getByRole('button', { name: 'Back' })
+        this.backButtonPatientProfile = this.page.getByText('Back', { exact: true })
         this.bookButtonPatientprofile = page.locator('button').filter({ hasText: 'Book' }).first()
         this.patientCardName = (name: string) => page.getByText(name);
         this.usesAlcoholCheckBox = page.getByLabel('Uses Alcohol');
@@ -240,6 +241,7 @@ export class PatientsPage extends BasePage {
         this.previousButton = page.getByRole('button', { name: 'Previous' })
         this.formCancelButton = page.getByRole('button', { name: 'Cancel' })
         this.noCancelButton = page.getByRole('button', { name: 'No, Cancel' })
+        this.backButtonPatient = this.page.getByRole('button', { name: 'Back' })
 
     }
 
@@ -545,6 +547,9 @@ export class PatientsPage extends BasePage {
     }
     async clickNoCancelButton() {
         await this.click(this.noCancelButton);
+    }
+    async clickbackButtonPatient(){
+        await this.click(this.backButtonPatient)
     }
 
 }
